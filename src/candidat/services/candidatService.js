@@ -93,3 +93,31 @@ export async function enregistrerProfil(profil) {
     }
     return await reponse.json()
 }
+
+// ---------- CV et photo (étape 4) ----------
+
+// Envoyer un fichier : le backend attend un formulaire "multipart" avec le champ "fichier"
+async function envoyerFichier(adresse, fichier) {
+    const donnees = new FormData()
+    donnees.append('fichier', fichier)
+
+    // Pas de Content-Type ici : le navigateur le met lui-même pour un FormData
+    const reponse = await fetch(adresse, {
+        method: 'POST',
+        body: donnees
+    })
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
+}
+
+// Envoyer le CV (PDF) : le backend renvoie le profil à jour
+export async function envoyerCv(fichier) {
+    return await envoyerFichier('/api/candidat/cv', fichier)
+}
+
+// Envoyer la photo (JPG ou PNG) : le backend renvoie le profil à jour
+export async function envoyerPhoto(fichier) {
+    return await envoyerFichier('/api/candidat/photo', fichier)
+}

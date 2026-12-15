@@ -116,6 +116,40 @@
     font-weight: 500;
 }
 
+/* Le bouton blanc avec bordure (comme "Modifier" chez le professeur) */
+.btn-secondaire {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #1F2937;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Les badges de statut (comme "Publié" / "Non publié" chez le professeur) */
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.badge-vert {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.badge-jaune {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
 /* Les messages vert (succès) et rouge (erreur) */
 .message-succes,
 .message-erreur {

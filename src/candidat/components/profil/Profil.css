@@ -7,3 +7,74 @@
     font-size: 14px;
     color: #111827;
 }
+
+/* ---------- Photo et CV (étape 4) ---------- */
+
+.profil-aide {
+    font-size: 13px;
+    color: #4B5563;
+    margin: 0;
+}
+
+/* La photo à gauche, les fichiers à droite */
+.profil-documents {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Le cercle de la photo (les initiales s'il n'y a pas de photo) */
+.profil-photo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: #E8EDF5;
+    color: #1E3A5F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 600;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.profil-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profil-fichiers {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Une ligne : nom du fichier, statut, boutons */
+.profil-fichier {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+}
+
+.profil-fichier-nom {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.profil-fichier-nom strong {
+    font-size: 14px;
+    font-weight: 500;
+    color: #111827;
+}
+
+.profil-fichier-nom small {
+    font-size: 12px;
+    color: #6B7280;
+}

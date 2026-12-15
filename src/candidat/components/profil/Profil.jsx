@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import './Profil.css'
-import { getProfil, enregistrerProfil, getPays } from '../../services/candidatService'
+import { getProfil, enregistrerProfil, getPays, envoyerCv, envoyerPhoto } from '../../services/candidatService'
 
 // Les champs du formulaire : les mêmes noms que dans CandidatDto (backend)
 const CHAMPS = [
@@ -21,8 +21,14 @@ function versFormulaire(profil) {
 
 function Profil() {
 
-    // Les valeurs du formulaire (null = pas encore chargées)
+    // Le profil tel qu'il est enregistré dans le backend (null = pas encore chargé)
+    const [profil, setProfil] = useState(null)
+
+    // Les valeurs du formulaire (ce que le candidat est en train de modifier)
     const [form, setForm] = useState(null)
+
+    // Change après chaque envoi de photo, pour que le navigateur recharge l'image
+    const [versionPhoto, setVersionPhoto] = useState(Date.now())
 
     // La liste des pays pour la liste déroulante
     const [pays, setPays] = useState([])
@@ -35,9 +41,10 @@ function Profil() {
     useEffect(() => {
         async function charger() {
             try {
-                const profil = await getProfil()
+                const p = await getProfil()
                 const listePays = await getPays()
-                setForm(versFormulaire(profil))
+                setProfil(p)
+                setForm(versFormulaire(p))
                 setPays(listePays)
             } catch (err) {
                 setErreur(err.message)
@@ -57,13 +64,38 @@ function Profil() {
         setErreur('')
 
         try {
-            const profil = await enregistrerProfil({
+            const p = await enregistrerProfil({
                 ...form,
                 paysId: Number(form.paysId),
                 fonctionaire: form.fonctionaire === true
             })
-            setForm(versFormulaire(profil))
+            setProfil(p)
+            setForm(versFormulaire(p))
             setMessage('Vos informations ont été enregistrées.')
+        } catch (err) {
+            setErreur(err.message)
+        }
+    }
+
+    // Le candidat a choisi un fichier : on l'envoie tout de suite
+    async function choisirFichier(e, type) {
+        const fichier = e.target.files[0]
+        e.target.value = '' // pour pouvoir choisir le même fichier une autre fois
+        if (!fichier) {
+            return
+        }
+        setMessage('')
+        setErreur('')
+
+        try {
+            if (type === 'cv') {
+                setProfil(await envoyerCv(fichier))
+                setMessage('Votre CV a été envoyé.')
+            } else {
+                setProfil(await envoyerPhoto(fichier))
+                setVersionPhoto(Date.now())
+                setMessage('Votre photo a été envoyée.')
+            }
         } catch (err) {
             setErreur(err.message)
         }
@@ -77,6 +109,12 @@ function Profil() {
         return <p>Chargement...</p>
     }
 
+    // Le candidat existe dans la base seulement après le premier enregistrement (il a un CNE)
+    const profilEnregistre = profil.cne !== null && profil.cne !== undefined && profil.cne !== ''
+
+    // Les initiales, affichées tant qu'il n'y a pas de photo
+    const initiales = profil.prenom[0] + profil.nom[0]
+
     return (
         <div>
             <div className="entete">
@@ -88,6 +126,62 @@ function Profil() {
 
             {message !== '' && <p className="message-succes">{message}</p>}
             {erreur !== '' && <p className="message-erreur">{erreur}</p>}
+
+            <div className="carte">
+                <h2 className="carte-titre">Photo et CV</h2>
+
+                {!profilEnregistre && (
+                    <p className="profil-aide">
+                        Enregistrez d'abord vos informations personnelles : vous pourrez ensuite envoyer votre photo et votre CV.
+                    </p>
+                )}
+
+                {profilEnregistre && (
+                    <div className="profil-documents">
+
+                        <div className="profil-photo">
+                            {profil.photoDeposee
+                                ? <img src={'/api/candidat/photo?v=' + versionPhoto} alt="Photo du candidat" />
+                                : initiales}
+                        </div>
+
+                        <div className="profil-fichiers">
+
+                            <div className="profil-fichier">
+                                <div className="profil-fichier-nom">
+                                    <strong>Photo</strong>
+                                    <small>Format JPG ou PNG</small>
+                                </div>
+                                {profil.photoDeposee
+                                    ? <span className="badge badge-vert">Déposée</span>
+                                    : <span className="badge badge-jaune">Non déposée</span>}
+                                <label className="btn-secondaire">
+                                    {profil.photoDeposee ? 'Remplacer' : 'Choisir un fichier'}
+                                    <input type="file" accept=".jpg,.jpeg,.png" hidden onChange={e => choisirFichier(e, 'photo')} />
+                                </label>
+                            </div>
+
+                            <div className="profil-fichier">
+                                <div className="profil-fichier-nom">
+                                    <strong>Curriculum vitae</strong>
+                                    <small>Format PDF</small>
+                                </div>
+                                {profil.cvDepose
+                                    ? <span className="badge badge-vert">Déposé</span>
+                                    : <span className="badge badge-jaune">Non déposé</span>}
+                                {profil.cvDepose && (
+                                    <a className="btn-secondaire" href="/api/candidat/cv" target="_blank" rel="noreferrer">Voir</a>
+                                )}
+                                <label className="btn-secondaire">
+                                    {profil.cvDepose ? 'Remplacer' : 'Choisir un fichier'}
+                                    <input type="file" accept=".pdf" hidden onChange={e => choisirFichier(e, 'cv')} />
+                                </label>
+                            </div>
+
+                        </div>
+                    </div>
+                )}
+            </div>
 
             <form className="carte" onSubmit={enregistrer}>
                 <h2 className="carte-titre">Informations personnelles</h2>
