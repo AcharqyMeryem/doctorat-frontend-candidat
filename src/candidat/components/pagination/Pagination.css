@@ -1,0 +1,42 @@
+/* La barre sous le tableau : le texte à gauche, les boutons à droite */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.pagination-info {
+    font-size: 13px;
+    color: #4B5563;
+}
+
+.pagination-boutons {
+    display: flex;
+    gap: 8px;
+}
+
+.pagination-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #1F2937;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* La page affichée */
+.pagination-btn.actif {
+    background: #1E3A5F;
+    border-color: #1E3A5F;
+    color: #FFFFFF;
+}
+
+/* "Précédent" sur la 1ère page, "Suivant" sur la dernière */
+.pagination-btn:disabled {
+    color: #9CA3AF;
+    cursor: default;
+}

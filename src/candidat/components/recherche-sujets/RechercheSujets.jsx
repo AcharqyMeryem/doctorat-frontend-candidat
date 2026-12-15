@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import './RechercheSujets.css'
 import { getEtablissements, getLabos, getProfesseurs, rechercherSujets } from '../../services/candidatService'
+import Pagination from '../pagination/Pagination'
 
 // Le nombre de sujets par page
 const TAILLE = 10
@@ -10,8 +11,11 @@ const FILTRES_VIDES = { motCle: '', etablissementId: '', laboId: '', profId: '' 
 
 function RechercheSujets() {
 
-    // Les valeurs des filtres
+    // Les valeurs des filtres (ce que le candidat est en train de choisir)
     const [filtres, setFiltres] = useState(FILTRES_VIDES)
+
+    // Les filtres de la dernière recherche : ils restent les mêmes quand on change de page
+    const [filtresAppliques, setFiltresAppliques] = useState(FILTRES_VIDES)
 
     // Les listes déroulantes des filtres
     const [etablissements, setEtablissements] = useState([])
@@ -24,11 +28,12 @@ function RechercheSujets() {
     // Le message d'erreur ('' = pas d'erreur)
     const [erreur, setErreur] = useState('')
 
-    // Lance la recherche avec les filtres donnés
-    async function chercher(filtresUtilises) {
+    // Lance la recherche avec les filtres et le numéro de page donnés
+    async function chercher(filtresUtilises, page) {
         setErreur('')
         try {
-            setResultat(await rechercherSujets(filtresUtilises, 0, TAILLE))
+            setResultat(await rechercherSujets(filtresUtilises, page, TAILLE))
+            setFiltresAppliques(filtresUtilises)
         } catch (err) {
             setErreur(err.message)
         }
@@ -45,7 +50,7 @@ function RechercheSujets() {
             }
         }
         charger()
-        chercher(FILTRES_VIDES)
+        chercher(FILTRES_VIDES, 0)
     }, [])
 
     // Quand l'établissement change : on recharge les laboratoires de cet établissement
@@ -71,7 +76,12 @@ function RechercheSujets() {
 
     function valider(e) {
         e.preventDefault() // empêche le rechargement de la page
-        chercher(filtres)
+        chercher(filtres, 0) // une nouvelle recherche commence à la 1ère page
+    }
+
+    // Un clic sur un bouton de la pagination : mêmes filtres, autre page
+    function changerPage(page) {
+        chercher(filtresAppliques, page)
     }
 
     return (
@@ -166,6 +176,15 @@ function RechercheSujets() {
                             </table>
                         )}
                     </div>
+
+                    {resultat.totalPages > 0 && (
+                        <Pagination
+                            page={resultat.page}
+                            totalPages={resultat.totalPages}
+                            taille={TAILLE}
+                            changerPage={changerPage}
+                        />
+                    )}
                 </div>
             )}
         </div>
