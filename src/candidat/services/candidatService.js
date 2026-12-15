@@ -186,3 +186,54 @@ export async function envoyerReleve(niveau, fichier) {
         throw new Error(await lireErreur(reponse))
     }
 }
+
+// ---------- Recherche des sujets (étape 8) ----------
+
+// Les listes des filtres
+export async function getEtablissements() {
+    const reponse = await fetch('/api/candidat/etablissements')
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
+}
+
+// Les laboratoires d'un établissement (tous les laboratoires si etablissementId est vide)
+export async function getLabos(etablissementId) {
+    let adresse = '/api/candidat/labos'
+    if (etablissementId !== '') {
+        adresse = adresse + '?etablissementId=' + etablissementId
+    }
+    const reponse = await fetch(adresse)
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
+}
+
+export async function getProfesseurs() {
+    const reponse = await fetch('/api/candidat/professeurs')
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
+}
+
+// La recherche : renvoie { sujets, page, totalPages, totalSujets }
+// filtres = { motCle, etablissementId, laboId, profId } : on n'envoie que les filtres remplis
+export async function rechercherSujets(filtres, page, taille) {
+    const parametres = new URLSearchParams()
+    for (const cle in filtres) {
+        if (filtres[cle] !== '') {
+            parametres.append(cle, filtres[cle])
+        }
+    }
+    parametres.append('page', page)
+    parametres.append('taille', taille)
+
+    const reponse = await fetch('/api/candidat/sujets?' + parametres.toString())
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
+}

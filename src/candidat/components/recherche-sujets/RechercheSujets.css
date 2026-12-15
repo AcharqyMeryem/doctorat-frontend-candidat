@@ -1,0 +1,23 @@
+/* La carte des filtres : tous les champs sur une ligne, le bouton à droite */
+.filtres {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+}
+
+.filtres .champ {
+    flex: 1;
+    min-width: 0; /* toutes les listes ont la même largeur, même avec un texte long */
+}
+
+/* Le mot-clé est plus large que les listes */
+.filtres .champ-large {
+    flex: 2;
+}
+
+/* "23 sujet(s) trouvé(s)" */
+.nombre-resultats {
+    font-size: 13px;
+    color: #4B5563;
+    margin: 0 0 14px;
+}

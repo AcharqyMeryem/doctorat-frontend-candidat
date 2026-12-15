@@ -7,6 +7,7 @@
 
 .espace-droite {
     flex: 1;
+    min-width: 0; /* le contenu ne pousse pas le menu de gauche */
     display: flex;
     flex-direction: column;
 }
@@ -183,6 +184,64 @@
     font-size: 13px;
     color: #4B5563;
     margin: 20px 0 0;
+}
+
+/* Les tableaux (même style que "Mes sujets" chez le professeur) */
+.tableau-carte {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.tableau {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableau th {
+    padding: 14px 18px;
+    background: #F9FAFB;
+    border-bottom: 1px solid #E5E7EB;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4B5563;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.tableau td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #E5E7EB;
+    font-size: 14px;
+    color: #111827;
+    vertical-align: middle;
+}
+
+.tableau tr:last-child td {
+    border-bottom: none;
+}
+
+/* Dans une case : le texte principal en gras, le texte secondaire en gris */
+.tableau-titre {
+    display: block;
+    font-weight: 500;
+}
+
+.tableau-sous {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    color: #4B5563;
+}
+
+/* Le texte quand le tableau est vide */
+.tableau-vide {
+    padding: 30px;
+    text-align: center;
+    font-size: 14px;
+    color: #6B7280;
 }
 
 /* Les messages vert (succès) et rouge (erreur) */
