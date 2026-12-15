@@ -121,3 +121,27 @@ export async function envoyerCv(fichier) {
 export async function envoyerPhoto(fichier) {
     return await envoyerFichier('/api/candidat/photo', fichier)
 }
+
+// ---------- Parcours : le bac (étape 5) ----------
+
+// Le bac du candidat (BacDto)
+export async function getBac() {
+    const reponse = await fetch('/api/candidat/bac')
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
+}
+
+// Enregistrer le bac : le backend renvoie le bac enregistré
+export async function enregistrerBac(bac) {
+    const reponse = await fetch('/api/candidat/bac', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bac)
+    })
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
+}
