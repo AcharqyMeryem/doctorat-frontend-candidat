@@ -1,0 +1,90 @@
+/* La page entière : la carte au centre */
+.connexion-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F9FAFB;
+}
+
+/* La carte blanche du formulaire */
+.connexion-carte {
+    width: 380px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+}
+
+.connexion-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.connexion-logo h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #1E3A5F;
+    margin: 0;
+}
+
+.connexion-logo p {
+    font-size: 12px;
+    color: #6B7280;
+    margin: 0;
+}
+
+.connexion-carte h1 {
+    font-size: 23px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+.connexion-sous-titre {
+    font-size: 13px;
+    color: #4B5563;
+    margin: 6px 0 20px;
+}
+
+/* Le message rouge en cas d'erreur */
+.connexion-erreur {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #B91C1C;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin: 0 0 16px;
+}
+
+.connexion-carte label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.connexion-carte input {
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.connexion-btn {
+    height: 42px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 6px;
+    background: #1E3A5F;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+}

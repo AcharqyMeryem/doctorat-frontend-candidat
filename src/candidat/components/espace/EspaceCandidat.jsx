@@ -9,7 +9,7 @@ import MesChoix from '../mes-choix/MesChoix'
 import Notifications from '../notifications/Notifications'
 import Resultats from '../resultats/Resultats'
 
-function EspaceCandidat() {
+function EspaceCandidat(props) {
 
     // La page affichée : au début, le profil
     const [page, setPage] = useState('profil')
@@ -20,8 +20,11 @@ function EspaceCandidat() {
             <SidebarCandidat page={page} changerPage={setPage} />
 
             <div className="espace-droite">
-                {/* Nom fixe pour l'instant : il viendra du backend à l'étape 2 */}
-                <TopBarCandidat prenom="Sara" nom="Idrissi" />
+                <TopBarCandidat
+                    prenom={props.utilisateur.prenom}
+                    nom={props.utilisateur.nom}
+                    onDeconnexion={props.onDeconnexion}
+                />
 
                 <main className="espace-contenu">
                     {page === 'profil' && <Profil />}

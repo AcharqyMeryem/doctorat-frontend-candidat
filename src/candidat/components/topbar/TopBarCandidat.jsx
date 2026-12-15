@@ -17,7 +17,7 @@ function TopBarCandidat(props) {
                     <small>Candidat</small>
                 </div>
                 <div className="topbar-initiales">{initiales}</div>
-                <button className="topbar-btn">Déconnexion</button>
+                <button className="topbar-btn" onClick={props.onDeconnexion}>Déconnexion</button>
             </div>
         </header>
     )
