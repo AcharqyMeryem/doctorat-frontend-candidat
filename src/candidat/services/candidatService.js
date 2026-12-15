@@ -3,6 +3,9 @@
 
 // Lit le message d'erreur envoyé par le backend (champ "message" du JSON)
 async function lireErreur(reponse) {
+    if (reponse.status === 401) {
+        return 'Votre session a expiré. Reconnectez-vous.'
+    }
     try {
         const erreur = await reponse.json()
         return erreur.message
@@ -56,4 +59,37 @@ export async function getUtilisateur() {
 // Déconnexion : le backend supprime la session
 export async function deconnexion() {
     await fetch('/api/logout', { method: 'POST' })
+}
+
+// ---------- Profil (étape 3) ----------
+
+// La liste des pays : [{ id, nom }]
+export async function getPays() {
+    const reponse = await fetch('/api/public/pays')
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
+}
+
+// Le profil du candidat connecté (CandidatDto)
+export async function getProfil() {
+    const reponse = await fetch('/api/candidat/profil')
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
+}
+
+// Enregistrer le profil : le backend renvoie le profil enregistré
+export async function enregistrerProfil(profil) {
+    const reponse = await fetch('/api/candidat/profil', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(profil)
+    })
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
 }

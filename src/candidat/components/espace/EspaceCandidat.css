@@ -36,3 +36,103 @@
     color: #4B5563;
     margin: 6px 0 0;
 }
+
+/* ---------- Éléments communs aux pages du candidat ---------- */
+
+/* Les cartes blanches */
+.carte {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.carte-titre {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 18px;
+}
+
+/* Formulaire sur deux colonnes */
+.grille-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+}
+
+/* Un champ : le label au-dessus, la zone de saisie en dessous */
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.champ label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #111827;
+}
+
+.champ input,
+.champ select {
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    background: #FFFFFF;
+    font-size: 14px;
+    color: #111827;
+}
+
+.champ input:disabled {
+    background: #F3F4F6;
+    color: #6B7280;
+}
+
+/* L'étoile rouge des champs obligatoires */
+.obligatoire {
+    color: #B91C1C;
+    margin-left: 2px;
+}
+
+/* Les boutons en bas d'une carte */
+.carte-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.btn-principal {
+    height: 42px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 6px;
+    background: #1E3A5F;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Les messages vert (succès) et rouge (erreur) */
+.message-succes,
+.message-erreur {
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin: 0 0 16px;
+}
+
+.message-succes {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #047857;
+}
+
+.message-erreur {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #B91C1C;
+}
