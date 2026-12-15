@@ -1,0 +1,55 @@
+/* La carte "Mon inscription" : le titre et le badge en haut */
+.inscription-haut {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.inscription-haut h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+/* La remarque de la scolarité */
+.inscription-remarque {
+    margin: 16px 0 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1E3A8A;
+    font-size: 13px;
+}
+
+/* La liste des documents à télécharger */
+.documents-titre {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+    margin: 20px 0 8px;
+}
+
+.documents {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.documents a {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    color: #1E3A5F;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.documents a small {
+    color: #6B7280;
+    font-size: 12px;
+}

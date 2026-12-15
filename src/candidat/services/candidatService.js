@@ -276,3 +276,36 @@ export async function getNotifications() {
     }
     return await reponse.json()
 }
+
+// ---------- Résultats et inscription (étape 12) ----------
+
+// Les résultats du candidat : [{ id, sujet, decision }]
+export async function getResultats() {
+    const reponse = await fetch('/api/candidat/resultats')
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
+}
+
+// Choisir le sujet final (seulement pour un sujet en "Liste principale")
+export async function sInscrire(sujetId) {
+    const reponse = await fetch('/api/candidat/inscription/' + sujetId, { method: 'POST' })
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+}
+
+// L'inscription du candidat : { id, sujet, dateDepot, valider, remarque }
+// Le backend renvoie une réponse vide si le candidat n'est pas encore inscrit : on renvoie alors null
+export async function getInscription() {
+    const reponse = await fetch('/api/candidat/inscription')
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    const texte = await reponse.text()
+    if (texte === '') {
+        return null
+    }
+    return JSON.parse(texte)
+}
