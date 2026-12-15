@@ -29,8 +29,8 @@ function EspaceCandidat(props) {
                 <main className="espace-contenu">
                     {page === 'profil' && <Profil />}
                     {page === 'parcours' && <Parcours changerPage={setPage} />}
-                    {page === 'sujets' && <RechercheSujets />}
-                    {page === 'choix' && <MesChoix />}
+                    {page === 'sujets' && <RechercheSujets changerPage={setPage} />}
+                    {page === 'choix' && <MesChoix changerPage={setPage} />}
                     {page === 'notifications' && <Notifications />}
                     {page === 'resultats' && <Resultats />}
                 </main>

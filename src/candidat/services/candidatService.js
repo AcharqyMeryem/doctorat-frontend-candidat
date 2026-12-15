@@ -237,3 +237,30 @@ export async function rechercherSujets(filtres, page, taille) {
     }
     return await reponse.json()
 }
+
+// ---------- Postuler et Mes choix (étape 10) ----------
+
+// Les sujets choisis par le candidat : [{ id, sujet }]
+export async function getPostulations() {
+    const reponse = await fetch('/api/candidat/postulations')
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
+}
+
+// Postuler à un sujet (le backend vérifie : bac rempli, 3 sujets au maximum, pas deux fois le même)
+export async function postuler(sujetId) {
+    const reponse = await fetch('/api/candidat/postuler/' + sujetId, { method: 'POST' })
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+}
+
+// Retirer un sujet de ses choix (id = l'id de la postulation, pas du sujet)
+export async function annulerPostulation(id) {
+    const reponse = await fetch('/api/candidat/postulations/' + id, { method: 'DELETE' })
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+}

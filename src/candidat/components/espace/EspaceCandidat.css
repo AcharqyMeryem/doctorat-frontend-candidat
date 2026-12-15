@@ -132,6 +132,24 @@
     cursor: pointer;
 }
 
+/* Un bouton désactivé (par exemple "Postuler" quand 3 sujets sont déjà choisis) */
+.btn-secondaire:disabled {
+    color: #9CA3AF;
+    cursor: default;
+}
+
+/* Le bouton rouge (comme "Supprimer" chez le professeur) */
+.btn-danger {
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid #FCA5A5;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #B91C1C;
+    font-size: 13px;
+    cursor: pointer;
+}
+
 /* Les badges de statut (comme "Publié" / "Non publié" chez le professeur) */
 .badge {
     display: inline-block;
@@ -234,6 +252,12 @@
     margin-top: 3px;
     font-size: 13px;
     color: #4B5563;
+}
+
+/* La dernière colonne (les boutons) est alignée à droite */
+.tableau .colonne-action {
+    text-align: right;
+    white-space: nowrap;
 }
 
 /* Le texte quand le tableau est vide */
