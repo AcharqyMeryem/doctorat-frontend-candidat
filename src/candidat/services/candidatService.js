@@ -145,3 +145,27 @@ export async function enregistrerBac(bac) {
     }
     return await reponse.json()
 }
+
+// ---------- Parcours : diplôme, licence, master (étape 6) ----------
+
+// Les 3 niveaux du candidat : { diplome, licence, master } (null si pas encore rempli)
+export async function getParcours() {
+    const reponse = await fetch('/api/candidat/parcours')
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
+}
+
+// Enregistrer un niveau ('diplome', 'licence' ou 'master') : le backend renvoie le diplôme enregistré
+export async function enregistrerNiveau(niveau, diplome) {
+    const reponse = await fetch('/api/candidat/parcours/' + niveau, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(diplome)
+    })
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
+}

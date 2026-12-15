@@ -1,0 +1,36 @@
+/* La barre des onglets : Diplôme (Bac+2) / Licence / Master */
+.onglets {
+    display: flex;
+    gap: 28px;
+    border-bottom: 1px solid #E5E7EB;
+    margin-bottom: 22px;
+}
+
+.onglet {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: #6B7280;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.onglet.actif {
+    border-bottom-color: #1E3A5F;
+    color: #1E3A5F;
+    font-weight: 600;
+}
+
+/* Le petit point vert d'un niveau déjà rempli */
+.onglet-point {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16A34A;
+}
