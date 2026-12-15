@@ -264,3 +264,15 @@ export async function annulerPostulation(id) {
         throw new Error(await lireErreur(reponse))
     }
 }
+
+// ---------- Notifications (étape 11) ----------
+
+// Les notifications du candidat : [{ id, type, sujetTitre, dateCommission, lieu, heure }]
+// type = 'COMMISSION' (convocation à l'entretien) ou 'RESULTAT'
+export async function getNotifications() {
+    const reponse = await fetch('/api/candidat/notifications')
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+    return await reponse.json()
+}

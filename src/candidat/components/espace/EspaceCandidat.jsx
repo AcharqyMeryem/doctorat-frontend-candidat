@@ -31,7 +31,7 @@ function EspaceCandidat(props) {
                     {page === 'parcours' && <Parcours changerPage={setPage} />}
                     {page === 'sujets' && <RechercheSujets changerPage={setPage} />}
                     {page === 'choix' && <MesChoix changerPage={setPage} />}
-                    {page === 'notifications' && <Notifications />}
+                    {page === 'notifications' && <Notifications changerPage={setPage} />}
                     {page === 'resultats' && <Resultats />}
                 </main>
             </div>

@@ -1,0 +1,44 @@
+/* Une notification : une carte avec le titre et le badge en haut */
+.notif-haut {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.notif-haut h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+.notif-texte {
+    font-size: 14px;
+    color: #374151;
+    margin: 0;
+}
+
+/* Les détails de la convocation : date, heure, lieu sur une ligne */
+.notif-details {
+    display: flex;
+    gap: 40px;
+    margin-top: 14px;
+}
+
+.notif-details span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+    color: #111827;
+}
+
+.notif-details small {
+    font-size: 12px;
+    color: #6B7280;
+}
+
+.notif-action {
+    margin-top: 16px;
+}
