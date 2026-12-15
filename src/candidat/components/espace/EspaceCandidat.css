@@ -150,6 +150,41 @@
     color: #92400E;
 }
 
+/* Une ligne "fichier" : nom du document, statut, boutons (relevés de notes) */
+.ligne-fichier {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 12px 14px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+}
+
+.ligne-fichier-nom {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.ligne-fichier-nom strong {
+    font-size: 14px;
+    font-weight: 500;
+    color: #111827;
+}
+
+.ligne-fichier-nom small {
+    font-size: 12px;
+    color: #6B7280;
+}
+
+/* Un petit texte d'aide gris */
+.aide {
+    font-size: 13px;
+    color: #4B5563;
+    margin: 20px 0 0;
+}
+
 /* Les messages vert (succès) et rouge (erreur) */
 .message-succes,
 .message-erreur {

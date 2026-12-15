@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { enregistrerNiveau } from '../../services/candidatService'
+import { enregistrerNiveau, envoyerReleve } from '../../services/candidatService'
 import { MENTIONS, TYPES_PAR_NIVEAU } from '../../utils/listes'
 
 // Les champs du formulaire : les mêmes noms que dans DiplomeDto (backend)
@@ -21,6 +21,7 @@ function versFormulaire(diplome) {
 
 // "le diplôme", "la licence", "le master" : pour des textes corrects en français
 const TITRES = { diplome: 'le diplôme', licence: 'la licence', master: 'le master' }
+const DU_NIVEAU = { diplome: 'du diplôme', licence: 'de la licence', master: 'du master' }
 
 function FormulaireDiplome(props) {
 
@@ -49,6 +50,25 @@ function FormulaireDiplome(props) {
             setForm(versFormulaire(diplome))
             props.onEnregistre(diplome) // le parent garde le parcours à jour
             setMessage('Les informations ont été enregistrées.')
+        } catch (err) {
+            setErreur(err.message)
+        }
+    }
+
+    // Le candidat a choisi le relevé de ce niveau : on l'envoie tout de suite
+    async function choisirReleve(e) {
+        const fichier = e.target.files[0]
+        e.target.value = '' // pour pouvoir choisir le même fichier une autre fois
+        if (!fichier) {
+            return
+        }
+        setMessage('')
+        setErreur('')
+
+        try {
+            await envoyerReleve(props.niveau, fichier)
+            props.onEnregistre({ ...props.diplome, releveDepose: true }) // le parent sait que le relevé est déposé
+            setMessage('Le relevé de notes ' + DU_NIVEAU[props.niveau] + ' a été envoyé.')
         } catch (err) {
             setErreur(err.message)
         }
@@ -116,13 +136,35 @@ function FormulaireDiplome(props) {
 
             </div>
 
+            {/* Le relevé n'est accepté qu'après l'enregistrement de ce niveau */}
+            {props.diplome && (
+                <div className="ligne-fichier">
+                    <div className="ligne-fichier-nom">
+                        <strong>Relevé de notes {DU_NIVEAU[props.niveau]}</strong>
+                        <small>Format PDF</small>
+                    </div>
+                    {props.diplome.releveDepose
+                        ? <span className="badge badge-vert">Déposé</span>
+                        : <span className="badge badge-jaune">Non déposé</span>}
+                    {props.diplome.releveDepose && (
+                        <a className="btn-secondaire" href={'/api/candidat/releve/' + props.niveau} target="_blank" rel="noreferrer">Voir</a>
+                    )}
+                    <label className="btn-secondaire">
+                        {props.diplome.releveDepose ? 'Remplacer' : 'Choisir un fichier'}
+                        <input type="file" accept=".pdf" hidden onChange={choisirReleve} />
+                    </label>
+                </div>
+            )}
+
+            {!props.diplome && (
+                <p className="aide">Le relevé de notes pourra être envoyé après l'enregistrement {DU_NIVEAU[props.niveau]}.</p>
+            )}
+
             <div className="carte-actions">
                 <button type="submit" className="btn-principal">Enregistrer {TITRES[props.niveau]}</button>
             </div>
         </form>
-     )
+    )
 }
 
 export default FormulaireDiplome
-
-

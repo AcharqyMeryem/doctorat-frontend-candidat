@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { enregistrerBac } from '../../services/candidatService'
+import { enregistrerBac, envoyerReleve } from '../../services/candidatService'
 import { MENTIONS, SERIES_BAC } from '../../utils/listes'
 
 // Les champs du formulaire : les mêmes noms que dans BacDto (backend)
@@ -46,6 +46,28 @@ function FormulaireBac(props) {
             setErreur(err.message)
         }
     }
+
+    // Le candidat a choisi le relevé du bac : on l'envoie tout de suite
+    async function choisirReleve(e) {
+        const fichier = e.target.files[0]
+        e.target.value = '' // pour pouvoir choisir le même fichier une autre fois
+        if (!fichier) {
+            return
+        }
+        setMessage('')
+        setErreur('')
+
+        try {
+            await envoyerReleve('bac', fichier)
+            props.onEnregistre({ ...props.bac, releveDepose: true }) // le parent sait que le relevé est déposé
+            setMessage('Le relevé de notes du bac a été envoyé.')
+        } catch (err) {
+            setErreur(err.message)
+        }
+    }
+
+    // Le relevé n'est accepté qu'après l'enregistrement du bac (le bac a une série)
+    const bacEnregistre = props.bac.serie !== null && props.bac.serie !== undefined && props.bac.serie !== ''
 
     return (
         <form className="carte" onSubmit={enregistrer}>
@@ -108,6 +130,29 @@ function FormulaireBac(props) {
                 </div>
 
             </div>
+
+            {bacEnregistre && (
+                <div className="ligne-fichier">
+                    <div className="ligne-fichier-nom">
+                        <strong>Relevé de notes du bac</strong>
+                        <small>Format PDF</small>
+                    </div>
+                    {props.bac.releveDepose
+                        ? <span className="badge badge-vert">Déposé</span>
+                        : <span className="badge badge-jaune">Non déposé</span>}
+                    {props.bac.releveDepose && (
+                        <a className="btn-secondaire" href="/api/candidat/releve/bac" target="_blank" rel="noreferrer">Voir</a>
+                    )}
+                    <label className="btn-secondaire">
+                        {props.bac.releveDepose ? 'Remplacer' : 'Choisir un fichier'}
+                        <input type="file" accept=".pdf" hidden onChange={choisirReleve} />
+                    </label>
+                </div>
+            )}
+
+            {!bacEnregistre && (
+                <p className="aide">Le relevé de notes pourra être envoyé après l'enregistrement du bac.</p>
+            )}
 
             <div className="carte-actions">
                 <button type="submit" className="btn-principal">Enregistrer le bac</button>

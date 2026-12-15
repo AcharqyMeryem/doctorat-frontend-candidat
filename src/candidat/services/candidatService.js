@@ -169,3 +169,20 @@ export async function enregistrerNiveau(niveau, diplome) {
     }
     return await reponse.json()
 }
+
+// ---------- Relevés de notes (étape 7) ----------
+
+// Envoyer le relevé de notes (PDF) d'un niveau : 'bac', 'diplome', 'licence' ou 'master'
+// Le backend ne renvoie rien : pas de reponse.json() ici
+export async function envoyerReleve(niveau, fichier) {
+    const donnees = new FormData()
+    donnees.append('fichier', fichier)
+
+    const reponse = await fetch('/api/candidat/releve/' + niveau, {
+        method: 'POST',
+        body: donnees
+    })
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+}
