@@ -1,6 +1,29 @@
 // Les appels au backend pour l'espace candidat.
 // Toutes les adresses commencent par /api : Vite les envoie au backend (voir vite.config.js).
 
+// Lit le message d'erreur envoyé par le backend (champ "message" du JSON)
+async function lireErreur(reponse) {
+    try {
+        const erreur = await reponse.json()
+        return erreur.message
+    } catch {
+        return 'Le serveur ne répond pas. Vérifiez que le backend est lancé.'
+    }
+}
+
+// Inscription : création d'un compte candidat (adresse publique, sans connexion)
+export async function inscription(nom, prenom, email, motDePasse) {
+    const reponse = await fetch('/api/public/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nom: nom, prenom: prenom, email: email, password: motDePasse })
+    })
+
+    if (!reponse.ok) {
+        throw new Error(await lireErreur(reponse))
+    }
+}
+
 // Connexion : le backend attend un formulaire (username + password), pas du JSON
 export async function connexion(email, motDePasse) {
     const reponse = await fetch('/api/login', {

@@ -63,6 +63,13 @@ function Connexion(props) {
 
                 <button type="submit" className="connexion-btn">Se connecter</button>
 
+                <p className="connexion-bas">
+                    Pas encore de compte ?
+                    <button type="button" className="connexion-lien" onClick={props.onInscription}>
+                        Créer un compte candidat
+                    </button>
+                </p>
+
             </form>
         </div>
     )

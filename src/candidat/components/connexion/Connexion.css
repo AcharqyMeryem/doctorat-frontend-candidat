@@ -88,3 +88,21 @@
     font-size: 14px;
     font-weight: 500;
 }
+
+/* Le texte en bas de la carte, avec le lien vers l'autre page */
+.connexion-bas {
+    font-size: 13px;
+    color: #4B5563;
+    text-align: center;
+    margin: 20px 0 0;
+}
+
+.connexion-lien {
+    border: none;
+    background: none;
+    padding: 0 0 0 4px;
+    color: #1E3A5F;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: underline;
+}
